@@ -1,0 +1,3 @@
+UNIT_NAME = "events"
+
+VALUE_MIN_LIMIT = 0
