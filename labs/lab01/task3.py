@@ -1,13 +1,17 @@
+import csv
+import datetime
+import hashlib
+import json
 import os
 import sys
-import csv
-import json
-import hashlib
-import datetime
 
 # Коренева папку проекту щоб імпортувати дані з shared
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../")))
-from shared.student import STUDENT_NAME, GROUP_NAME, VARIANT_NUMBER #Імпорт персональних даних
+from shared.student import (  #Імпорт персональних даних
+    GROUP_NAME,
+    STUDENT_NAME,
+    VARIANT_NUMBER,
+)
 
 # Шляхи та константи
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
@@ -116,7 +120,7 @@ def main():
 
     users_to_register = [(f"user{i}", f"GenericPassword{i:02d}!") for i in range(1, 11)] #Створює кортеж з 10 людей і паролями
                                                                             #в завданні не сказано якими саме мають бути записи\
-    users_to_register = users_to_register + [(f"", f"fff")]
+    users_to_register = users_to_register + [("", "fff")]
     try:
         create_users(users_to_register)
 

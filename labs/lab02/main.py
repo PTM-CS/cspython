@@ -15,6 +15,7 @@ except ImportError:
 
 from labs.lab02.task1 import Admin, AuditLog, User, UserAccount
 
+
 def run_demo():
     print(
         f"Студент: {STUDENT_NAME} | Група: {GROUP_NAME} | Варіант:"
